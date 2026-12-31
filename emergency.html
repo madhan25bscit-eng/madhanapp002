@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Emergency Civic Complaints</title>
+  <link rel="stylesheet" href="emergency.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🚨</div>
+        <div>
+          <h1>Emergency Civic Complaints</h1>
+          <p>Priority reporting for life-safety &amp; urgent public hazards</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="track.html">Track</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Emergency Helplines -->
+    <section class="helpline-grid" aria-label="Emergency helplines">
+      <a class="hl-card" href="tel:100"><span>Police</span><strong>100</strong></a>
+      <a class="hl-card" href="tel:101"><span>Fire</span><strong>101</strong></a>
+      <a class="hl-card" href="tel:108"><span>Ambulance</span><strong>108</strong></a>
+      <a class="hl-card" href="tel:1800110999"><span>Civic SOS</span><strong>1800-110-999</strong></a>
+    </section>
+
+    <div class="module-grid">
+      <!-- Fast-track Form -->
+      <section class="card" aria-label="Submit emergency complaint">
+        <h2>Fast-Track Emergency Report</h2>
+        <p class="muted">All reports submitted here are automatically flagged as <strong>Critical</strong> priority.</p>
+
+        <form id="emForm" novalidate>
+          <div class="field">
+            <label>Emergency Type *</label>
+            <div class="type-chips" id="emChips">
+              <button type="button" class="type-chip active" data-issue="Exposed Live Wire">Exposed Live Wire</button>
+              <button type="button" class="type-chip" data-issue="Open Manhole">Open Manhole</button>
+              <button type="button" class="type-chip" data-issue="Major Water Burst">Major Water Burst</button>
+              <button type="button" class="type-chip" data-issue="Severe Flooding">Severe Flooding</button>
+              <button type="button" class="type-chip" data-issue="Fallen Tree">Fallen Tree</button>
+              <button type="button" class="type-chip" data-issue="Gas / Hazard Leak">Gas / Hazard Leak</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="emLocation">Exact Location / Landmark *</label>
+            <input type="text" id="emLocation" placeholder="Street name, junction, or nearest building" required />
+          </div>
+
+          <div class="field">
+            <label for="emNotes">Immediate Risk Details *</label>
+            <textarea id="emNotes" rows="3" placeholder="Briefly describe the danger so crews can respond safely..." required></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="emName">Your Name *</label>
+              <input type="text" id="emName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="emContact">Phone Number *</label>
+              <input type="tel" id="emContact" placeholder="For urgent callback" required />
+            </div>
+          </div>
+
+          <p id="emError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-danger btn-block">Submit Critical Emergency Report</button>
+        </form>
+      </section>
+
+      <!-- Active Emergency Reports -->
+      <section class="card" aria-label="Active emergency reports">
+        <div class="panel-top">
+          <div>
+            <h2>Critical Reports</h2>
+            <p class="muted" id="emCount">0 active emergencies</p>
+          </div>
+          <span class="crit-badge">Immediate Action</span>
+        </div>
+
+        <div id="emList" class="em-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="emergency.js"></script>
+</body>
+</html>
