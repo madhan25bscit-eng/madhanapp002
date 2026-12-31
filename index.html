@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CivicPulse — Civic Complaints Registration & Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">CivicPulse</h1>
+          <p class="app-subtitle">Citizen Guide &amp; Complaints</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnSavedInfo" title="Saved Progress" aria-label="View saved progress">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-dot" id="notifCount" hidden>0</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="app-main" id="appMain">
+
+      <!-- VIEW 1: DISCOVER -->
+      <section class="view active" id="view-discover" aria-label="Discover civic complaints">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="pill-tag">Digital Citizen Guide</span>
+            <h2>Report civic issues in minutes</h2>
+            <p>Clear requirements, department timelines, and step-by-step next actions—all in one place.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong id="statCategories">8</strong>
+              <span>Categories</span>
+            </div>
+            <div class="stat">
+              <strong id="statActive">0</strong>
+              <span>My Cases</span>
+            </div>
+            <div class="stat">
+              <strong>48h</strong>
+              <span>Avg. Response</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search potholes, water, streetlights..." autocomplete="off" />
+        </div>
+
+        <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter by department group">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="infrastructure">Infrastructure</button>
+          <button class="chip" data-filter="utilities">Utilities</button>
+          <button class="chip" data-filter="sanitation">Sanitation</button>
+          <button class="chip" data-filter="safety">Safety</button>
+        </div>
+
+        <div class="section-heading">
+          <h3>Complaint Categories</h3>
+          <span class="muted" id="categoryCount">8 issues</span>
+        </div>
+
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <!-- VIEW 2: REGISTER -->
+      <section class="view" id="view-register" aria-label="Register a complaint">
+        <div class="view-intro">
+          <h2>Register Complaint</h2>
+          <p class="muted">Complete the details below. Your progress auto-saves as a draft.</p>
+        </div>
+
+        <div class="draft-banner" id="draftBanner" hidden>
+          <span>Draft restored from your last session.</span>
+          <button type="button" class="link-btn" id="btnClearDraft">Discard</button>
+        </div>
+
+        <form id="complaintForm" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="fCategory">Complaint Category *</label>
+            <select id="fCategory" required>
+              <option value="">Select a civic issue...</option>
+            </select>
+          </div>
+
+          <div class="requirements-preview" id="formReqPreview" hidden>
+            <strong>Required for faster resolution:</strong>
+            <ul id="formReqList"></ul>
+          </div>
+
+          <div class="form-group">
+            <label for="fTitle">Short Summary *</label>
+            <input type="text" id="fTitle" placeholder="e.g., Large pothole near Main St & 4th Ave" maxlength="80" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fLocation">Location / Landmark *</label>
+            <div class="input-with-btn">
+              <input type="text" id="fLocation" placeholder="Street address, ward, or landmark" required />
+              <button type="button" class="btn-outline-sm" id="btnUseSampleLoc" title="Fill sample location">Sample</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fPriority">Urgency</label>
+              <select id="fPriority">
+                <option value="Normal">Normal</option>
+                <option value="High">High (Hazard)</option>
+                <option value="Critical">Critical (Emergency)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fWard">Ward / Zone</label>
+              <input type="text" id="fWard" placeholder="e.g., Ward 12" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fDescription">Detailed Description *</label>
+            <textarea id="fDescription" rows="3" placeholder="Describe what happened, how long it has been an issue, and any safety risk..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fPhoto">Evidence Photo (optional)</label>
+            <div class="file-drop" id="fileDrop">
+              <input type="file" id="fPhoto" accept="image/*" />
+              <span id="fileLabel">Tap to attach a photo (JPEG/PNG)</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fName">Your Name *</label>
+              <input type="text" id="fName" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <label for="fContact">Phone or Email *</label>
+              <input type="text" id="fContact" placeholder="For status updates" required />
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Civic Complaint</button>
+        </form>
+      </section>
+
+      <!-- VIEW 3: GUIDE -->
+      <section class="view" id="view-guide" aria-label="Civic requirements guide">
+        <div class="view-intro">
+          <h2>Citizen Guide</h2>
+          <p class="muted">Know the requirements, SLAs, and next steps before you file.</p>
+        </div>
+
+        <div class="card info-card">
+          <h3>How Civic Filing Works</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong>Identify &amp; Prepare</strong>
+                <p>Choose the right category and check required evidence so your ticket is not delayed.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong>Submit with Location</strong>
+                <p>Provide a clear landmark, ward, and urgency level to receive a unique Reference ID.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong>Track &amp; Escalate</strong>
+                <p>Monitor status updates in <em>My Cases</em>. If overdue, use the department helpline listed in the guide.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="section-heading">
+          <h3>Quick Reference Directory</h3>
+        </div>
+        <div id="guideAccordion" class="accordion-list"></div>
+      </section>
+
+      <!-- VIEW 4: MY CASES -->
+      <section class="view" id="view-cases" aria-label="My submitted complaints">
+        <div class="view-intro">
+          <h2>My Cases</h2>
+          <p class="muted">Track your submitted complaints, timelines, and saved progress.</p>
+        </div>
+
+        <div class="summary-strip">
+          <div class="summary-box">
+            <span class="muted">Total</span>
+            <strong id="caseTotal">0</strong>
+          </div>
+          <div class="summary-box">
+            <span class="muted">In Progress</span>
+            <strong id="caseOpen">0</strong>
+          </div>
+          <div class="summary-box">
+            <span class="muted">Resolved</span>
+            <strong id="caseResolved">0</strong>
+          </div>
+        </div>
+
+        <div id="casesList" class="cases-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="discover">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Discover</span>
+      </button>
+      <button class="nav-item" data-view="register">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Register</span>
+      </button>
+      <button class="nav-item" data-view="guide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Guide</span>
+      </button>
+      <button class="nav-item" data-view="cases">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>My Cases</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Category Detail Modal / Bottom Sheet -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <span class="pill-tag" id="modalDept">Department</span>
+          <h3 id="modalTitle">Category Title</h3>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-primary btn-block" id="btnFileThis">Register This Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
