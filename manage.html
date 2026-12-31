@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Admin Complaint Management</title>
+  <link rel="stylesheet" href="manage.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div>
+        <h1>Admin Complaint Management System</h1>
+        <p class="muted">Inspect cases, assign staff, update status, and record resolution notes.</p>
+      </div>
+      <nav class="header-links">
+        <a href="admin.html">Admin Dashboard</a>
+        <a href="dashboard.html">Citizen Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="split-layout">
+      <!-- Left: Queue -->
+      <aside class="panel queue-panel" aria-label="Complaint queue">
+        <div class="queue-controls">
+          <input type="search" id="mgSearch" placeholder="Search ID or title..." />
+          <select id="mgFilter" aria-label="Filter queue">
+            <option value="all">All</option>
+            <option value="0">Submitted</option>
+            <option value="1">In Review</option>
+            <option value="2">Assigned</option>
+            <option value="3">Resolved</option>
+          </select>
+        </div>
+        <div id="mgList" class="queue-list"></div>
+      </aside>
+
+      <!-- Right: Inspector -->
+      <main class="panel detail-panel" id="mgInspector" aria-label="Case inspector">
+        <div class="empty-state">Select a complaint from the queue to manage its assignment, status, and notes.</div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="manage.js"></script>
+</body>
+</html>
