@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Municipal Department Directory</title>
+  <link rel="stylesheet" href="departments.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏛️</div>
+        <div>
+          <h1>Department Information</h1>
+          <p>Contact details, helplines, SLAs, and reporting links for every civic department</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="search-wrap">
+      <input type="search" id="deptSearch" placeholder="Search departments, helplines, or services..." autocomplete="off" />
+    </section>
+
+    <main id="deptGrid" class="dept-grid" aria-label="Municipal departments"></main>
+  </div>
+
+  <script src="departments.js"></script>
+</body>
+</html>
