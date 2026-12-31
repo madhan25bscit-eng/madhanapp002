@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo" aria-hidden="true">CP</div>
+        <div>
+          <strong>CivicPulse</strong>
+          <span>Admin Console</span>
+        </div>
+      </div>
+
+      <nav class="sb-nav" aria-label="Admin navigation">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#queue">Complaint Queue</a>
+        <a href="dashboard.html">Citizen Dashboard</a>
+        <a href="track.html">Tracker</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+
+      <div class="sb-footer">
+        <button type="button" class="btn-outline-light" id="btnSeedData">Load Demo Cases</button>
+        <button type="button" class="btn-outline-light" id="btnExport">Export CSV</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="overview">
+      <header class="topbar">
+        <div>
+          <h1>Admin Operations Dashboard</h1>
+          <p class="muted">Review, assign departments, update priorities, and resolve citizen complaints.</p>
+        </div>
+        <span class="role-badge">Municipal Admin</span>
+      </header>
+
+      <!-- KPI Row -->
+      <section class="kpi-grid" aria-label="Admin metrics">
+        <article class="kpi-card">
+          <span class="muted">Total Cases</span>
+          <strong id="admTotal">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="muted">Pending Review</span>
+          <strong id="admPending" class="text-warning">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="muted">High / Critical</span>
+          <strong id="admUrgent" class="text-danger">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="muted">Resolved</span>
+          <strong id="admResolved" class="text-success">0</strong>
+        </article>
+      </section>
+
+      <!-- Management Table -->
+      <section class="panel" id="queue" aria-label="Complaint management queue">
+        <div class="panel-header">
+          <div>
+            <h2>Complaint Management Queue</h2>
+            <span class="muted" id="admCount">0 cases</span>
+          </div>
+          <div class="filters">
+            <input type="search" id="admSearch" placeholder="Search ID, title, or location..." />
+            <select id="admStatusFilter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="0">Submitted</option>
+              <option value="1">In Review</option>
+              <option value="2">Assigned</option>
+              <option value="3">Resolved</option>
+            </select>
+            <select id="admPriorityFilter" aria-label="Filter by priority">
+              <option value="all">All Priorities</option>
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Complaint</th>
+                <th>Department</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
