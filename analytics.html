@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Admin Analytics Dashboard</title>
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📊</div>
+        <div>
+          <h1>Admin Analytics Dashboard</h1>
+          <p>Real-time insights on complaint volume, priorities, departments, and citizen ratings</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="admin.html">Admin Console</a>
+        <a href="manage.html">Manage Cases</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Analytics KPIs">
+      <article class="kpi-card">
+        <span class="muted">Total Complaints</span>
+        <strong id="anTotal">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="muted">Resolution Rate</span>
+        <strong id="anRate" class="text-success">0%</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="muted">Open Critical / High</span>
+        <strong id="anUrgent" class="text-danger">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="muted">Avg. Citizen Rating</span>
+        <strong id="anRating" class="text-warning">★ —</strong>
+      </article>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-grid">
+      <article class="panel">
+        <h2>Volume by Category</h2>
+        <div id="catChart" class="chart-list"></div>
+      </article>
+      <article class="panel">
+        <h2>Priority Distribution</h2>
+        <div id="priChart" class="chart-list"></div>
+      </article>
+    </section>
+
+    <!-- Bottom Row -->
+    <section class="charts-grid">
+      <article class="panel">
+        <h2>Workflow Status Funnel</h2>
+        <div id="statusChart" class="chart-list"></div>
+      </article>
+      <article class="panel">
+        <h2>Department Resolution Performance</h2>
+        <div id="deptChart" class="chart-list"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="analytics.js"></script>
+</body>
+</html>
