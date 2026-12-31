@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaint Tracking System</title>
+  <link rel="stylesheet" href="track.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔎</div>
+        <div>
+          <h1>Complaint Tracking System</h1>
+          <p>Enter your Reference ID to view real-time status &amp; timeline</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="submit.html">Submit</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Search Card -->
+    <section class="card search-card" aria-label="Track complaint by reference ID">
+      <form id="trackForm" class="track-bar">
+        <input type="search" id="trackInput" placeholder="Enter Reference ID (e.g., CIV-2026-4102) or title..." autocomplete="off" />
+        <button type="submit" class="btn-primary">Track Status</button>
+      </form>
+      <div id="recentChips" class="recent-chips"></div>
+    </section>
+
+    <!-- Result Area -->
+    <main id="trackResult" class="result-area" aria-live="polite"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="track.js"></script>
+</body>
+</html>
