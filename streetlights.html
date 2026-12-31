@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Streetlight Complaints Module</title>
+  <link rel="stylesheet" href="streetlights.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💡</div>
+        <div>
+          <h1>Streetlight Complaints Module</h1>
+          <p>Electrical Maintenance Dept. • Helpline: 1800-110-402 • SLA: 24–48 hrs</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report streetlight issue">
+        <h2>Report a Streetlight Issue</h2>
+        <p class="muted">Select the fault type and provide the pole number for faster dispatch.</p>
+
+        <form id="slForm" novalidate>
+          <div class="field">
+            <label>Fault Type *</label>
+            <div class="fault-chips" id="faultChips">
+              <button type="button" class="fault-chip active" data-fault="Light Not Working">Light Not Working</button>
+              <button type="button" class="fault-chip" data-fault="Flickering / Dim">Flickering / Dim</button>
+              <button type="button" class="fault-chip" data-fault="Entire Row Out">Entire Row Out</button>
+              <button type="button" class="fault-chip" data-fault="Pole Damaged">Pole Damaged</button>
+              <button type="button" class="fault-chip" data-fault="Exposed Wiring">Exposed Wiring</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="slPole">Pole Number *</label>
+              <input type="text" id="slPole" placeholder="e.g., SL-1042" required />
+            </div>
+            <div class="field">
+              <label for="slPriority">Urgency</label>
+              <select id="slPriority">
+                <option value="Normal">Normal</option>
+                <option value="High">High (Dark Stretch)</option>
+                <option value="Critical">Critical (Live Wire / Risk)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="slLocation">Street / Landmark *</label>
+            <input type="text" id="slLocation" placeholder="e.g., Near Oakwood Park Gate, Ward 9" required />
+          </div>
+
+          <div class="field">
+            <label for="slNotes">Additional Details</label>
+            <textarea id="slNotes" rows="3" placeholder="Mention since when the light has been out or any visible damage..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="slName">Your Name *</label>
+              <input type="text" id="slName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="slContact">Phone / Email *</label>
+              <input type="text" id="slContact" placeholder="For repair updates" required />
+            </div>
+          </div>
+
+          <p id="slError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Streetlight Report</button>
+        </form>
+      </section>
+
+      <!-- Active Streetlight Complaints -->
+      <section class="card" aria-label="Tracked streetlight reports">
+        <div class="panel-top">
+          <div>
+            <h2>Streetlight Reports</h2>
+            <p class="muted" id="slCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">24–48h SLA</span>
+        </div>
+
+        <div id="slList" class="sl-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="streetlights.js"></script>
+</body>
+</html>
