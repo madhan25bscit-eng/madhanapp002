@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Garbage Collection Complaints</title>
+  <link rel="stylesheet" href="garbage.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🗑️</div>
+        <div>
+          <h1>Garbage Collection Complaints</h1>
+          <p>Solid Waste Management • Helpline: 1800-110-404 • SLA: 24 hrs</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report garbage collection issue">
+        <h2>Report a Waste Issue</h2>
+        <p class="muted">Report missed pickups, overflowing bins, or illegal dumping for fast cleanup.</p>
+
+        <form id="gbForm" novalidate>
+          <div class="field">
+            <label>Issue Type *</label>
+            <div class="type-chips" id="gbChips">
+              <button type="button" class="type-chip active" data-issue="Missed Pickup">Missed Pickup</button>
+              <button type="button" class="type-chip" data-issue="Overflowing Bin">Overflowing Bin</button>
+              <button type="button" class="type-chip" data-issue="Illegal Dumping">Illegal Dumping</button>
+              <button type="button" class="type-chip" data-issue="Hazardous Waste">Hazardous Waste</button>
+              <button type="button" class="type-chip" data-issue="Blocked Alley">Blocked Alley</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="gbWasteType">Waste Type</label>
+              <select id="gbWasteType">
+                <option value="Household / Dry">Household / Dry</option>
+                <option value="Wet / Organic">Wet / Organic</option>
+                <option value="Construction Debris">Construction Debris</option>
+                <option value="E-Waste / Hazardous">E-Waste / Hazardous</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gbLastDate">Last Missed Pickup</label>
+              <input type="date" id="gbLastDate" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gbLocation">Bin / Collection Location *</label>
+            <input type="text" id="gbLocation" placeholder="e.g., Lakeview Apartments Gate 2, Ward 7" required />
+          </div>
+
+          <div class="field">
+            <label for="gbNotes">Additional Details</label>
+            <textarea id="gbNotes" rows="3" placeholder="Mention odor, pests, blocking traffic, or recurring issue..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="gbName">Your Name *</label>
+              <input type="text" id="gbName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="gbContact">Phone / Email *</label>
+              <input type="text" id="gbContact" placeholder="For pickup updates" required />
+            </div>
+          </div>
+
+          <p id="gbError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Garbage Complaint</button>
+        </form>
+      </section>
+
+      <!-- Active Garbage Complaints -->
+      <section class="card" aria-label="Tracked garbage complaints">
+        <div class="panel-top">
+          <div>
+            <h2>Waste Complaints</h2>
+            <p class="muted" id="gbCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">24h SLA</span>
+        </div>
+
+        <div id="gbList" class="gb-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="garbage.js"></script>
+</body>
+</html>
