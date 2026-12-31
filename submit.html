@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaint Submission Form</title>
+  <link rel="stylesheet" href="submit.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Submit a Civic Complaint</h1>
+          <p>Official digital intake form with instant reference tracking</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="index.html">Citizen App</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="auth.html">Account</a>
+      </nav>
+    </header>
+
+    <main class="form-card">
+      <!-- Confirmation View -->
+      <div id="successView" class="success-view" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Complaint Submitted!</h2>
+        <p class="muted">Save this reference ID to track resolution progress.</p>
+        <div class="ref-box" id="refIdDisplay">CIV-2026-0000</div>
+        <p class="muted" id="successSummary"></p>
+        <div class="success-actions">
+          <button type="button" class="btn-primary" id="btnSubmitAnother">Submit Another</button>
+          <a href="dashboard.html" class="btn-secondary">View on Dashboard</a>
+          <a href="index.html" class="btn-secondary">Open Citizen App</a>
+        </div>
+      </div>
+
+      <!-- Form View -->
+      <form id="submitForm" novalidate>
+        <fieldset class="form-section">
+          <legend>1. Issue Details</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sCategory">Category *</label>
+              <select id="sCategory" required>
+                <option value="">Select category...</option>
+                <option value="Roads & Potholes">Roads &amp; Potholes</option>
+                <option value="Streetlights">Streetlights</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Garbage & Waste">Garbage &amp; Waste</option>
+                <option value="Drainage & Flooding">Drainage &amp; Flooding</option>
+                <option value="Noise Pollution">Noise Pollution</option>
+                <option value="Parks & Trees">Parks &amp; Trees</option>
+                <option value="Traffic Signals">Traffic Signals</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sPriority">Urgency Level</label>
+              <select id="sPriority">
+                <option value="Normal">Normal (Standard SLA)</option>
+                <option value="High">High (Safety Hazard)</option>
+                <option value="Critical">Critical (Emergency)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="reqHint" class="req-hint" hidden></div>
+
+          <div class="field">
+            <label for="sTitle">Complaint Title *</label>
+            <input type="text" id="sTitle" maxlength="90" placeholder="e.g., Broken streetlight outside City Library" required />
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="sDescription">Detailed Description *</label>
+              <span class="char-count" id="charCount">0 / 500</span>
+            </div>
+            <textarea id="sDescription" rows="4" maxlength="500" placeholder="Include what happened, how long it has persisted, and any safety risks..." required></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>2. Location</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sLocation">Street Address / Landmark *</label>
+              <input type="text" id="sLocation" placeholder="Near Main St & 4th Ave" required />
+            </div>
+            <div class="field">
+              <label for="sWard">Ward / Zone</label>
+              <input type="text" id="sWard" placeholder="e.g., Ward 12" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>3. Contact &amp; Evidence</legend>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sName">Your Full Name *</label>
+              <input type="text" id="sName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="sContact">Phone or Email *</label>
+              <input type="text" id="sContact" placeholder="For status updates" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sPhoto">Photo Evidence (optional)</label>
+            <div class="upload-box">
+              <input type="file" id="sPhoto" accept="image/*" />
+              <span id="uploadText">Click or tap to attach a photo (JPEG/PNG)</span>
+            </div>
+            <img id="photoPreview" class="photo-preview" alt="Selected evidence preview" hidden />
+          </div>
+        </fieldset>
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="reset" class="btn-secondary">Clear Form</button>
+          <button type="submit" class="btn-primary">Submit Complaint</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="submit.js"></script>
+</body>
+</html>
