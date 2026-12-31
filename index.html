@@ -19,16 +19,19 @@
         </div>
         <div>
           <h1 class="app-title">CivicPulse</h1>
-          <p class="app-subtitle">Citizen Guide &amp; Complaints</p>
+          <p class="app-subtitle" data-i18n="appSubtitle">Citizen Guide &amp; Complaints</p>
         </div>
       </div>
-      <button class="icon-btn" id="btnSavedInfo" title="Saved Progress" aria-label="View saved progress">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-        </svg>
-        <span class="notif-dot" id="notifCount" hidden>0</span>
-      </button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="lang-btn" id="btnLangToggle" type="button" aria-label="Switch language">தமிழ்</button>
+        <button class="icon-btn" id="btnSavedInfo" title="Saved Progress" aria-label="View saved progress">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notifCount" hidden>0</span>
+        </button>
+      </div>
     </header>
 
     <!-- Main Scrollable Content -->
@@ -38,22 +41,22 @@
       <section class="view active" id="view-discover" aria-label="Discover civic complaints">
         <div class="hero-card">
           <div class="hero-text">
-            <span class="pill-tag">Digital Citizen Guide</span>
-            <h2>Report civic issues in minutes</h2>
-            <p>Clear requirements, department timelines, and step-by-step next actions—all in one place.</p>
+            <span class="pill-tag" data-i18n="heroTag">Digital Citizen Guide</span>
+            <h2 data-i18n="heroTitle">Report civic issues in minutes</h2>
+            <p data-i18n="heroDesc">Clear requirements, department timelines, and step-by-step next actions—all in one place.</p>
           </div>
           <div class="hero-stats">
             <div class="stat">
               <strong id="statCategories">8</strong>
-              <span>Categories</span>
+              <span data-i18n="statCategories">Categories</span>
             </div>
             <div class="stat">
               <strong id="statActive">0</strong>
-              <span>My Cases</span>
+              <span data-i18n="statCases">My Cases</span>
             </div>
             <div class="stat">
               <strong>48h</strong>
-              <span>Avg. Response</span>
+              <span data-i18n="statResponse">Avg. Response</span>
             </div>
           </div>
         </div>
@@ -77,7 +80,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="search" id="searchInput" placeholder="Search potholes, water, streetlights..." autocomplete="off" />
+          <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search potholes, water, streetlights..." autocomplete="off" />
         </div>
 
         <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter by department group">
@@ -89,7 +92,7 @@
         </div>
 
         <div class="section-heading">
-          <h3>Complaint Categories</h3>
+          <h3 data-i18n="sectionCategories">Complaint Categories</h3>
           <span class="muted" id="categoryCount">8 issues</span>
         </div>
 
@@ -252,27 +255,27 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <span>Discover</span>
+        <span data-i18n="navDiscover">Discover</span>
       </button>
       <button class="nav-item" data-view="register">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14M5 12h14"/>
         </svg>
-        <span>Register</span>
+        <span data-i18n="navRegister">Register</span>
       </button>
       <button class="nav-item" data-view="guide">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
         </svg>
-        <span>Guide</span>
+        <span data-i18n="navGuide">Guide</span>
       </button>
       <button class="nav-item" data-view="cases">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 11l3 3L22 4"/>
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
         </svg>
-        <span>My Cases</span>
+        <span data-i18n="navCases">My Cases</span>
       </button>
     </nav>
   </div>
@@ -303,5 +306,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>

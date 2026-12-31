@@ -87,6 +87,17 @@ body {
   color: var(--muted);
 }
 
+.lang-btn {
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .icon-btn {
   position: relative;
   width: 36px;
