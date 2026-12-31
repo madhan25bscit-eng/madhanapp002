@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Road Damage Reporting System</title>
+  <link rel="stylesheet" href="roads.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛣️</div>
+        <div>
+          <h1>Road Damage Reporting System</h1>
+          <p>Public Works Department • Helpline: 1800-110-401 • SLA: 3–5 business days</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report road damage">
+        <h2>Report Road Damage</h2>
+        <p class="muted">Help Public Works prioritize hazardous potholes, cracks, and missing covers.</p>
+
+        <form id="rdForm" novalidate>
+          <div class="field">
+            <label>Damage Type *</label>
+            <div class="type-chips" id="typeChips">
+              <button type="button" class="type-chip active" data-type="Pothole">Pothole</button>
+              <button type="button" class="type-chip" data-type="Cracked Pavement">Cracked Pavement</button>
+              <button type="button" class="type-chip" data-type="Missing Manhole Cover">Missing Manhole Cover</button>
+              <button type="button" class="type-chip" data-type="Damaged Speed Bump">Damaged Speed Bump</button>
+              <button type="button" class="type-chip" data-type="Waterlogged Road">Waterlogged Road</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="rdSeverity">Severity Level</label>
+              <select id="rdSeverity">
+                <option value="Normal">Minor (Surface wear)</option>
+                <option value="High">Moderate (Deep / Wide)</option>
+                <option value="Critical">Severe (Accident Hazard)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rdSize">Approx. Size</label>
+              <input type="text" id="rdSize" placeholder="e.g., 2 ft wide, 6 in deep" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rdLocation">Road Name / Landmark *</label>
+            <input type="text" id="rdLocation" placeholder="e.g., Main St near City Hospital, Ward 4" required />
+          </div>
+
+          <div class="field">
+            <label for="rdNotes">Description &amp; Traffic Impact</label>
+            <textarea id="rdNotes" rows="3" placeholder="Mention lane affected, traffic slowdown, or risk to two-wheelers..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="rdName">Your Name *</label>
+              <input type="text" id="rdName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="rdContact">Phone / Email *</label>
+              <input type="text" id="rdContact" placeholder="For repair updates" required />
+            </div>
+          </div>
+
+          <p id="rdError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Road Damage Report</button>
+        </form>
+      </section>
+
+      <!-- Active Road Damage Reports -->
+      <section class="card" aria-label="Tracked road damage reports">
+        <div class="panel-top">
+          <div>
+            <h2>Reported Road Issues</h2>
+            <p class="muted" id="rdCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">3–5 Day SLA</span>
+        </div>
+
+        <div id="rdList" class="rd-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="roads.js"></script>
+</body>
+</html>
