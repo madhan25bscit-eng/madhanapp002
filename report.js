@@ -1,4 +1,4 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
 const STATUS_FLOW = ["Submitted", "In Review", "Assigned", "Resolved"];
 
 function loadCases() {
@@ -104,8 +104,8 @@ document.getElementById("btnExportCsv").addEventListener("click", () => {
     `"${(c.location || "").replace(/"/g, '""')}"`,
     c.createdAt || ""
   ].join(","));
-  downloadFile([header.join(","), ...body].join("\n"), "civicpulse-report.csv", "text/csv");
-  showToast("Exported civicpulse-report.csv");
+  downloadFile([header.join(","), ...body].join("\n"), "Compla-report.csv", "text/csv");
+  showToast("Exported Compla-report.csv");
 });
 
 document.getElementById("btnExportJson").addEventListener("click", () => {
@@ -119,8 +119,8 @@ document.getElementById("btnExportJson").addEventListener("click", () => {
     total: rows.length,
     complaints: rows
   };
-  downloadFile(JSON.stringify(payload, null, 2), "civicpulse-report.json", "application/json");
-  showToast("Exported civicpulse-report.json");
+  downloadFile(JSON.stringify(payload, null, 2), "Compla-report.json", "application/json");
+  showToast("Exported Compla-report.json");
 });
 
 document.getElementById("btnPrintReport").addEventListener("click", () => {

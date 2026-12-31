@@ -2,7 +2,7 @@
  * Centralized Complaint Reference ID Generator
  * Format: <PREFIX>-<YEAR>-<4-DIGIT-SEQ>  e.g. CIV-2026-0001
  */
-const REF_SEQ_KEY = "civicpulse_ref_seq_v1";
+const REF_SEQ_KEY = "Compla_ref_seq_v1";
 
 const CATEGORY_PREFIXES = {
   "Roads & Potholes": "RD",

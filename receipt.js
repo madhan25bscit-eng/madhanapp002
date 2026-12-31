@@ -1,4 +1,4 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
 const STATUS_FLOW = ["Submitted", "In Review", "Assigned", "Resolved"];
 
 function loadCases() {
@@ -38,7 +38,7 @@ function renderReceipt() {
   area.innerHTML = `
     <div class="rec-head">
       <div>
-        <h2>CivicPulse</h2>
+        <h2>Compla</h2>
         <p style="font-size:12.5px; color:var(--muted);">Official Civic Complaint Acknowledgment Receipt</p>
       </div>
       <div class="rec-ref">${c.id}</div>
@@ -97,7 +97,7 @@ document.getElementById("btnDownloadTxt").addEventListener("click", () => {
   }
   const lines = [
     "========================================",
-    "         CIVICPULSE RECEIPT",
+    "         Compla RECEIPT",
     "========================================",
     `Reference ID : ${c.id}`,
     `Title        : ${c.title}`,

@@ -1,5 +1,5 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
-const FEEDBACK_KEY = "civicpulse_feedback_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
+const FEEDBACK_KEY = "Compla_feedback_v1";
 const STATUS_FLOW = ["Submitted", "In Review", "Assigned", "Resolved"];
 const PRIORITIES = ["Critical", "High", "Normal", "Low"];
 

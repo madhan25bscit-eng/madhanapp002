@@ -1,5 +1,5 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
-const SESSION_KEY = "civicpulse_session_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
+const SESSION_KEY = "Compla_session_v1";
 const STATUS_FLOW = ["Submitted", "In Review", "Assigned", "Resolved"];
 
 let selectedType = "Pothole";

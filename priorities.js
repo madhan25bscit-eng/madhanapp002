@@ -1,4 +1,4 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
 const PRIORITY_ORDER = ["Critical", "High", "Normal", "Low"];
 
 let activePri = "all";

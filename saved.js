@@ -1,6 +1,6 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
-const STORAGE_DRAFT_KEY = "civicpulse_draft_v1";
-const STORAGE_CHECKS_KEY = "civicpulse_checks_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
+const STORAGE_DRAFT_KEY = "Compla_draft_v1";
+const STORAGE_CHECKS_KEY = "Compla_checks_v1";
 const STATUS_FLOW = ["Submitted", "In Review", "Assigned", "Resolved"];
 
 const CHECK_LABELS = {

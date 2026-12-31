@@ -1,5 +1,5 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
-const SESSION_KEY = "civicpulse_session_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
+const SESSION_KEY = "Compla_session_v1";
 
 const CATEGORY_HINTS = {
   "Roads & Potholes": "Tip: Include approximate pothole size and nearest landmark. Typical SLA: 3–5 business days.",

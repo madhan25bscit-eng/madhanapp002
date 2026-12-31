@@ -1,5 +1,5 @@
-const USERS_KEY = "civicpulse_users_v1";
-const SESSION_KEY = "civicpulse_session_v1";
+const USERS_KEY = "Compla_users_v1";
+const SESSION_KEY = "Compla_session_v1";
 
 function loadJSON(key, fallback) {
   try {

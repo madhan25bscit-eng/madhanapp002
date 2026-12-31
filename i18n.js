@@ -1,4 +1,4 @@
-const LANG_KEY = "civicpulse_lang_v1";
+const LANG_KEY = "Compla_lang_v1";
 
 const TRANSLATIONS = {
   en: {

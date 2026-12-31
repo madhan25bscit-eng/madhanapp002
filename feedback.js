@@ -1,5 +1,5 @@
-const FEEDBACK_KEY = "civicpulse_feedback_v1";
-const SESSION_KEY = "civicpulse_session_v1";
+const FEEDBACK_KEY = "Compla_feedback_v1";
+const SESSION_KEY = "Compla_session_v1";
 const RATING_TEXT = {
   1: "1 / 5 — Poor",
   2: "2 / 5 — Fair",
@@ -96,7 +96,7 @@ function renderFeedback() {
   if (!items.length) {
     avgEl.textContent = "★ —";
     summaryEl.textContent = "No ratings yet";
-    listEl.innerHTML = `<div class="empty-state">Be the first citizen to share feedback on CivicPulse.</div>`;
+    listEl.innerHTML = `<div class="empty-state">Be the first citizen to share feedback on Compla.</div>`;
     return;
   }
 

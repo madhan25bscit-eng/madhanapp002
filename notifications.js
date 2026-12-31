@@ -1,5 +1,5 @@
-const STORAGE_CASES_KEY = "civicpulse_cases_v1";
-const READ_NOTIFS_KEY = "civicpulse_read_notifs_v1";
+const STORAGE_CASES_KEY = "Compla_cases_v1";
+const READ_NOTIFS_KEY = "Compla_read_notifs_v1";
 
 const STATUS_META = [
   { icon: "📩", label: "Submitted", msg: "has been received and logged." },
