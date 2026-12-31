@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Help &amp; Support</title>
+  <link rel="stylesheet" href="support.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛟</div>
+        <div>
+          <h1>Help &amp; Support</h1>
+          <p>Get assistance with filing, tracking, or escalating civic complaints</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="guide.html">Service Guide</a>
+        <a href="departments.html">Departments</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Contact Channels -->
+    <section class="contact-grid" aria-label="Support channels">
+      <article class="contact-card">
+        <span class="c-icon">📞</span>
+        <h2>Toll-Free Helpline</h2>
+        <p class="muted">Mon–Sun, 7:00 AM – 10:00 PM</p>
+        <a href="tel:1800110400" class="c-link">1800-110-400</a>
+      </article>
+      <article class="contact-card">
+        <span class="c-icon">✉️</span>
+        <h2>Email Support</h2>
+        <p class="muted">Replies within 1 business day</p>
+        <a href="mailto:support@civicpulse.gov.in" class="c-link">support@civicpulse.gov.in</a>
+      </article>
+      <article class="contact-card">
+        <span class="c-icon">🚨</span>
+        <h2>Civic Emergency SOS</h2>
+        <p class="muted">24/7 life-safety hazards</p>
+        <a href="emergency.html" class="c-link c-danger">Open Emergency Portal →</a>
+      </article>
+    </section>
+
+    <div class="module-grid">
+      <!-- Support Request Form -->
+      <section class="card">
+        <h2>Send a Support Request</h2>
+        <p class="muted">Need help with a ticket or the app? Leave a message below.</p>
+        <form id="supForm" novalidate>
+          <div class="field">
+            <label for="supTopic">Topic</label>
+            <select id="supTopic">
+              <option value="Filing a Complaint">Filing a Complaint</option>
+              <option value="Tracking / Reference ID">Tracking / Reference ID</option>
+              <option value="SLA Delay / Escalation">SLA Delay / Escalation</option>
+              <option value="Account / Profile">Account / Profile</option>
+              <option value="Technical Issue">Technical Issue</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="supName">Your Name *</label>
+              <input type="text" id="supName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="supContact">Phone / Email *</label>
+              <input type="text" id="supContact" placeholder="For our reply" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="supMsg">Message *</label>
+            <textarea id="supMsg" rows="4" placeholder="Describe how we can help..." required></textarea>
+          </div>
+          <p id="supError" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn-primary btn-block">Submit Support Ticket</button>
+        </form>
+      </section>
+
+      <!-- Recent Tickets & Quick Links -->
+      <section class="card">
+        <h2>Your Support Tickets</h2>
+        <p class="muted" id="supCount">0 open requests</p>
+        <div id="supList" class="sup-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="support.js"></script>
+</body>
+</html>
