@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Citizen Login &amp; Registration</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" aria-label="Authentication">
+      <div class="auth-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CivicPulse</h1>
+          <p>Citizen Portal Access</p>
+        </div>
+      </div>
+
+      <!-- Logged-in State -->
+      <div id="sessionView" class="session-view" hidden>
+        <div class="avatar" id="sessionAvatar">C</div>
+        <h2 id="sessionName">Welcome back</h2>
+        <p class="muted" id="sessionEmail">citizen@example.com</p>
+        <div class="session-actions">
+          <a href="index.html" class="btn-primary btn-block">Open Citizen App</a>
+          <a href="dashboard.html" class="btn-secondary btn-block">Open Dashboard</a>
+          <button type="button" class="btn-danger-ghost btn-block" id="btnSignOut">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Auth Forms -->
+      <div id="authView">
+        <div class="tab-switch" role="tablist" aria-label="Login or Register">
+          <button type="button" class="tab-btn active" id="tabLogin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="tab-btn" id="tabRegister" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <div class="form-row-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" novalidate hidden>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="e.g., Arjun Kumar" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Phone Number (optional)</label>
+            <input type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" placeholder="At least 6 characters" autocomplete="new-password" required />
+              <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Toggle password visibility">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Re-enter your password" autocomplete="new-password" required />
+          </div>
+
+          <p class="form-error" id="registerError" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer-links">
+          <a href="index.html">Citizen App</a>
+          <span aria-hidden="true">•</span>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
