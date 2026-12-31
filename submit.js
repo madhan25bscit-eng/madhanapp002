@@ -56,23 +56,97 @@ descEl.addEventListener("input", () => {
   document.getElementById("charCount").textContent = `${descEl.value.length} / 500`;
 });
 
-// Photo preview
+// Photo upload (drag & drop, up to 3 images, max 2 MB each, stored as compact data URLs)
+const MAX_PHOTOS = 3;
+const MAX_SIZE_BYTES = 2 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+let uploadedPhotos = [];
+
 const photoInput = document.getElementById("sPhoto");
-const photoPreview = document.getElementById("photoPreview");
-photoInput.addEventListener("change", () => {
-  const file = photoInput.files[0];
-  if (!file) {
-    document.getElementById("uploadText").textContent = "Click or tap to attach a photo (JPEG/PNG)";
-    photoPreview.hidden = true;
+const dropZone = document.getElementById("uploadDropZone");
+const uploadText = document.getElementById("uploadText");
+const uploadError = document.getElementById("uploadError");
+const photoGallery = document.getElementById("photoGallery");
+
+function setUploadError(msg) {
+  uploadError.textContent = msg || "";
+  uploadError.hidden = !msg;
+}
+
+function renderPhotoGallery() {
+  if (!uploadedPhotos.length) {
+    photoGallery.innerHTML = "";
+    photoGallery.hidden = true;
+    uploadText.textContent = "Drag & drop or tap to upload photos (JPG, PNG, WebP • max 2 MB each)";
     return;
   }
-  document.getElementById("uploadText").textContent = `Selected: ${file.name}`;
-  const reader = new FileReader();
-  reader.onload = () => {
-    photoPreview.src = reader.result;
-    photoPreview.hidden = false;
-  };
-  reader.readAsDataURL(file);
+
+  uploadText.textContent = `${uploadedPhotos.length} / ${MAX_PHOTOS} photo${uploadedPhotos.length === 1 ? "" : "s"} attached`;
+  photoGallery.hidden = false;
+  photoGallery.innerHTML = uploadedPhotos.map((p, idx) => `
+    <div class="photo-item">
+      <img src="${p.dataUrl}" alt="Complaint evidence ${idx + 1}" />
+      <button type="button" class="photo-remove" data-remove="${idx}" aria-label="Remove photo ${idx + 1}">×</button>
+    </div>
+  `).join("");
+
+  photoGallery.querySelectorAll("[data-remove]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      uploadedPhotos.splice(Number(btn.dataset.remove), 1);
+      setUploadError("");
+      renderPhotoGallery();
+    });
+  });
+}
+
+function processFiles(fileList) {
+  setUploadError("");
+  const files = Array.from(fileList || []);
+  for (const file of files) {
+    if (uploadedPhotos.length >= MAX_PHOTOS) {
+      setUploadError(`Maximum ${MAX_PHOTOS} photos allowed.`);
+      break;
+    }
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setUploadError("Only JPG, PNG, or WebP images are supported.");
+      continue;
+    }
+    if (file.size > MAX_SIZE_BYTES) {
+      setUploadError(`"${file.name}" exceeds the 2 MB limit.`);
+      continue;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (uploadedPhotos.length < MAX_PHOTOS) {
+        uploadedPhotos.push({ name: file.name, dataUrl: reader.result });
+        renderPhotoGallery();
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+  photoInput.value = "";
+}
+
+photoInput.addEventListener("change", () => processFiles(photoInput.files));
+
+["dragenter", "dragover"].forEach(evt => {
+  dropZone.addEventListener(evt, e => {
+    e.preventDefault();
+    dropZone.classList.add("drag-over");
+  });
+});
+
+["dragleave", "drop"].forEach(evt => {
+  dropZone.addEventListener(evt, e => {
+    e.preventDefault();
+    dropZone.classList.remove("drag-over");
+  });
+});
+
+dropZone.addEventListener("drop", e => {
+  if (e.dataTransfer && e.dataTransfer.files.length) {
+    processFiles(e.dataTransfer.files);
+  }
 });
 
 // Reset cleanup
@@ -80,9 +154,10 @@ const form = document.getElementById("submitForm");
 form.addEventListener("reset", () => {
   document.getElementById("reqHint").hidden = true;
   document.getElementById("charCount").textContent = "0 / 500";
-  document.getElementById("uploadText").textContent = "Click or tap to attach a photo (JPEG/PNG)";
   document.getElementById("formError").hidden = true;
-  photoPreview.hidden = true;
+  uploadedPhotos = [];
+  setUploadError("");
+  renderPhotoGallery();
 });
 
 // Submit handler
@@ -115,7 +190,8 @@ form.addEventListener("submit", e => {
     priority: document.getElementById("sPriority").value,
     reporterName: name,
     contact,
-    photoName: photoInput.files[0] ? photoInput.files[0].name : null,
+    photoName: uploadedPhotos[0] ? uploadedPhotos[0].name : null,
+    photos: uploadedPhotos.map(p => ({ name: p.name, dataUrl: p.dataUrl })),
     statusIndex: 0,
     createdAt: new Date().toISOString()
   };
@@ -125,7 +201,7 @@ form.addEventListener("submit", e => {
   saveJSON(STORAGE_CASES_KEY, cases);
 
   document.getElementById("refIdDisplay").textContent = refId;
-  document.getElementById("successSummary").textContent = `${categoryName} • ${location}`;
+  document.getElementById("successSummary").textContent = `${categoryName} • ${location}${uploadedPhotos.length ? ` • ${uploadedPhotos.length} photo(s)` : ""}`;
   form.hidden = true;
   document.getElementById("successView").hidden = false;
 });

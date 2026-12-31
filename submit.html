@@ -116,12 +116,13 @@
           </div>
 
           <div class="field">
-            <label for="sPhoto">Photo Evidence (optional)</label>
-            <div class="upload-box">
-              <input type="file" id="sPhoto" accept="image/*" />
-              <span id="uploadText">Click or tap to attach a photo (JPEG/PNG)</span>
+            <label for="sPhoto">Photo Evidence (optional, up to 3 photos)</label>
+            <div class="upload-box" id="uploadDropZone">
+              <input type="file" id="sPhoto" accept="image/jpeg,image/png,image/webp" multiple />
+              <span id="uploadText">Drag &amp; drop or tap to upload photos (JPG, PNG, WebP • max 2 MB each)</span>
             </div>
-            <img id="photoPreview" class="photo-preview" alt="Selected evidence preview" hidden />
+            <p id="uploadError" class="upload-error" role="alert" hidden></p>
+            <div id="photoGallery" class="photo-gallery" hidden></div>
           </div>
         </fieldset>
 
