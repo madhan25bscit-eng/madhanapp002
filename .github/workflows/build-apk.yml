@@ -43,24 +43,24 @@ jobs:
         run: gradle assembleDebug --no-daemon
 
       - name: Rename APK for release
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk CivicPulse-v1.0.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk compla.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CivicPulse-APK
-          path: CivicPulse-v1.0.0.apk
+          name: compla-APK
+          path: compla.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          name: CivicPulse Android App v1.0.0
+          name: Compla Android App v1.0.0
           body: |
-            Automated build of **CivicPulse — Civic Complaints Registration & Guide** APK.
+            Automated build of **Compla — Civic Complaints Registration & Guide** APK.
 
-            Download `CivicPulse-v1.0.0.apk` below and install it on your Android device.
-          files: CivicPulse-v1.0.0.apk
+            Download `compla.apk` below and install it on your Android device.
+          files: compla.apk
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

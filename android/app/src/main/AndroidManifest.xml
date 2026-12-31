@@ -7,7 +7,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="CivicPulse"
+        android:label="Compla"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:usesCleartextTraffic="true">
