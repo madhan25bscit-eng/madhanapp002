@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaints Report Generator</title>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📑</div>
+        <div>
+          <h1>Civic Complaints Report Generator</h1>
+          <p>Filter, preview, and export civic complaint reports as CSV, JSON, or PDF</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Report Filters & Export Actions -->
+    <section class="card no-print">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="rpCategory">Category</label>
+          <select id="rpCategory">
+            <option value="all">All Categories</option>
+            <option value="Roads & Potholes">Roads &amp; Potholes</option>
+            <option value="Streetlights">Streetlights</option>
+            <option value="Water Supply">Water Supply</option>
+            <option value="Garbage & Waste">Garbage &amp; Waste</option>
+            <option value="Drainage & Flooding">Drainage &amp; Flooding</option>
+            <option value="Public Toilets">Public Toilets</option>
+            <option value="Emergency Hazard">Emergency Hazard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rpStatus">Status</label>
+          <select id="rpStatus">
+            <option value="all">All Statuses</option>
+            <option value="0">Submitted</option>
+            <option value="1">In Review</option>
+            <option value="2">Assigned</option>
+            <option value="3">Resolved</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rpRange">Date Range</label>
+          <select id="rpRange">
+            <option value="all">All Time</option>
+            <option value="7">Last 7 Days</option>
+            <option value="30">Last 30 Days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="export-row">
+        <button type="button" class="btn-primary" id="btnExportCsv">Export CSV</button>
+        <button type="button" class="btn-secondary" id="btnExportJson">Export JSON</button>
+        <button type="button" class="btn-secondary" id="btnPrintReport">Print / Save PDF</button>
+      </div>
+    </section>
+
+    <!-- Report Preview -->
+    <main class="report-sheet" aria-label="Generated report preview">
+      <div class="sheet-head">
+        <div>
+          <h2>CivicPulse Summary Report</h2>
+          <p class="muted" id="rpMeta">Generated today</p>
+        </div>
+        <span class="badge-count" id="rpCount">0 records</span>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box"><span>Total</span><strong id="kTotal">0</strong></div>
+        <div class="kpi-box"><span>Active</span><strong id="kOpen">0</strong></div>
+        <div class="kpi-box"><span>Resolved</span><strong id="kResolved">0</strong></div>
+        <div class="kpi-box"><span>Resolution Rate</span><strong id="kRate">0%</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Department</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="rpTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="report.js"></script>
+</body>
+</html>
