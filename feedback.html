@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Citizen Feedback</title>
+  <link rel="stylesheet" href="feedback.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💬</div>
+        <div>
+          <h1>Citizen Feedback</h1>
+          <p>Rate our civic complaint resolution and share suggestions to improve city services</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="track.html">Track</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Feedback Form -->
+      <section class="card" aria-label="Submit feedback">
+        <h2>Share Your Feedback</h2>
+        <p class="muted">Let us know how we handled your complaint or suggest improvements.</p>
+
+        <form id="fbForm" novalidate>
+          <div class="field">
+            <label>Overall Satisfaction *</label>
+            <div class="star-row" id="starRow" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button>
+              <span class="rating-label" id="ratingLabel">4 / 5 — Good</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="fbRefId">Complaint Ref ID (optional)</label>
+              <input type="text" id="fbRefId" placeholder="e.g., CIV-2026-4102" />
+            </div>
+            <div class="field">
+              <label for="fbDept">Department</label>
+              <select id="fbDept">
+                <option value="General Service">General Service</option>
+                <option value="Public Works Department">Public Works Department</option>
+                <option value="Electrical Maintenance">Electrical Maintenance</option>
+                <option value="Water & Sewerage Board">Water &amp; Sewerage Board</option>
+                <option value="Solid Waste Management">Solid Waste Management</option>
+                <option value="Stormwater Drainage Dept.">Stormwater Drainage Dept.</option>
+                <option value="Public Sanitation Dept.">Public Sanitation Dept.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fbName">Your Name *</label>
+            <input type="text" id="fbName" placeholder="Full name" required />
+          </div>
+
+          <div class="field">
+            <label for="fbMessage">Comments / Suggestions *</label>
+            <textarea id="fbMessage" rows="4" placeholder="Tell us what went well or what we can improve..." required></textarea>
+          </div>
+
+          <p id="fbError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Feedback</button>
+        </form>
+      </section>
+
+      <!-- Recent Feedback -->
+      <section class="card" aria-label="Recent citizen feedback">
+        <div class="panel-top">
+          <div>
+            <h2>Community Feedback</h2>
+            <p class="muted" id="fbSummary">No ratings yet</p>
+          </div>
+          <span class="avg-badge" id="fbAvg">★ —</span>
+        </div>
+
+        <div id="fbList" class="fb-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="feedback.js"></script>
+</body>
+</html>
