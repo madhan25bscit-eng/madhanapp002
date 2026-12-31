@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaint Notifications</title>
+  <link rel="stylesheet" href="notifications.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔔</div>
+        <div>
+          <h1>Resolution Notifications <span id="unreadBadge" class="unread-badge" hidden>0</span></h1>
+          <p>Stay updated on status changes and resolved civic complaints</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="track.html">Track</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <div class="controls-bar">
+        <div class="filter-tabs" id="notifTabs">
+          <button type="button" class="tab active" data-filter="all">All</button>
+          <button type="button" class="tab" data-filter="unread">Unread</button>
+          <button type="button" class="tab" data-filter="resolved">Resolved</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btnMarkAll">Mark All Read</button>
+      </div>
+
+      <div id="notifList" class="notif-list" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="notifications.js"></script>
+</body>
+</html>
