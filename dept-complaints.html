@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Department-Wise Complaints</title>
+  <link rel="stylesheet" href="dept-complaints.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏢</div>
+        <div>
+          <h1>Department-Wise Complaints</h1>
+          <p>Browse, filter, and manage civic complaints grouped by municipal department</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="departments.html">Directory</a>
+        <a href="admin.html">Admin</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Department Summary Cards -->
+    <section id="deptCards" class="dept-grid" aria-label="Department summaries"></section>
+
+    <!-- Selected Department Complaints -->
+    <section class="card">
+      <div class="panel-top">
+        <div>
+          <h2 id="activeDeptTitle">All Departments</h2>
+          <p class="muted" id="activeDeptCount">0 complaints</p>
+        </div>
+        <button type="button" class="btn-secondary" id="btnShowAll">Show All</button>
+      </div>
+      <div id="deptCasesList" class="cases-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="dept-complaints.js"></script>
+</body>
+</html>
