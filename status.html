@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Check Complaint Status</title>
+  <link rel="stylesheet" href="status.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📋</div>
+        <div>
+          <h1>Check Complaint Status</h1>
+          <p>Quickly verify the current stage of your civic complaint</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="track.html">Full Tracker</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="card check-card">
+      <form id="statusForm" class="status-bar">
+        <input type="search" id="statusInput" placeholder="Enter Reference ID (e.g., CIV-2026-4102)" autocomplete="off" />
+        <button type="submit" class="btn-primary">Check Status</button>
+      </form>
+      <div id="statusResult" class="status-result" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="section-top">
+        <h2>All Saved Complaints</h2>
+        <div class="mini-filters" id="miniFilters">
+          <button type="button" class="mchip active" data-filter="all">All</button>
+          <button type="button" class="mchip" data-filter="open">In Progress</button>
+          <button type="button" class="mchip" data-filter="resolved">Resolved</button>
+        </div>
+      </div>
+      <div id="allStatusList" class="status-list"></div>
+    </section>
+  </div>
+
+  <script src="status.js"></script>
+</body>
+</html>
