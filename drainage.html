@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Drainage Problem Reporting</title>
+  <link rel="stylesheet" href="drainage.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌧️</div>
+        <div>
+          <h1>Drainage Problem Reporting</h1>
+          <p>Stormwater Drainage Dept. • Helpline: 1800-110-405 • SLA: 24–72 hrs</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report drainage issue">
+        <h2>Report a Drainage Issue</h2>
+        <p class="muted">Report blocked drains, sewage overflow, or stagnant rainwater on public roads.</p>
+
+        <form id="drForm" novalidate>
+          <div class="field">
+            <label>Issue Type *</label>
+            <div class="type-chips" id="drChips">
+              <button type="button" class="type-chip active" data-issue="Blocked Drain">Blocked Drain</button>
+              <button type="button" class="type-chip" data-issue="Sewage Overflow">Sewage Overflow</button>
+              <button type="button" class="type-chip" data-issue="Stagnant Water">Stagnant Water</button>
+              <button type="button" class="type-chip" data-issue="Broken Drain Cover">Broken Drain Cover</button>
+              <button type="button" class="type-chip" data-issue="Foul Odor">Foul Odor</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="drLevel">Waterlogging Level</label>
+              <select id="drLevel">
+                <option value="Normal">Minor / Puddle</option>
+                <option value="High">Moderate / Blocking Road</option>
+                <option value="Critical">Severe / Entering Homes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="drWard">Ward / Zone</label>
+              <input type="text" id="drWard" placeholder="e.g., Ward 2" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="drLocation">Street / Landmark *</label>
+            <input type="text" id="drLocation" placeholder="e.g., Station Road Junction, Ward 2" required />
+          </div>
+
+          <div class="field">
+            <label for="drNotes">Additional Details</label>
+            <textarea id="drNotes" rows="3" placeholder="Mention affected stretch, mosquito hazard, or safety risk..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="drName">Your Name *</label>
+              <input type="text" id="drName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="drContact">Phone / Email *</label>
+              <input type="text" id="drContact" placeholder="For crew updates" required />
+            </div>
+          </div>
+
+          <p id="drError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Drainage Report</button>
+        </form>
+      </section>
+
+      <!-- Active Drainage Complaints -->
+      <section class="card" aria-label="Tracked drainage complaints">
+        <div class="panel-top">
+          <div>
+            <h2>Drainage Reports</h2>
+            <p class="muted" id="drCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">24–72h SLA</span>
+        </div>
+
+        <div id="drList" class="dr-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="drainage.js"></script>
+</body>
+</html>
