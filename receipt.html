@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Download Complaint Receipt</title>
+  <link rel="stylesheet" href="receipt.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧾</div>
+        <div>
+          <h1>Complaint Receipts</h1>
+          <p>Preview, download, or print official acknowledgment receipts</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="history.html">History</a>
+        <a href="track.html">Track</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="card selector-card no-print">
+      <label for="caseSelect">Select Complaint</label>
+      <div class="sel-row">
+        <select id="caseSelect"></select>
+        <button type="button" class="btn-primary" id="btnDownloadTxt">Download Receipt (.txt)</button>
+        <button type="button" class="btn-secondary" id="btnPrintPdf">Print / Save PDF</button>
+      </div>
+    </section>
+
+    <main id="receiptArea" class="receipt-card" aria-label="Complaint acknowledgment receipt"></main>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="receipt.js"></script>
+</body>
+</html>
