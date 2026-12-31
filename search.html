@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Search Complaints</title>
+  <link rel="stylesheet" href="search.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔍</div>
+        <div>
+          <h1>Search Civic Complaints</h1>
+          <p>Find complaints by ID, keyword, location, department, status, or priority</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="track.html">Track</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="card search-panel" aria-label="Search filters">
+      <div class="search-row">
+        <input type="search" id="qInput" placeholder="Search Ref ID, title, description, or location..." autocomplete="off" />
+        <button type="button" class="btn-secondary" id="btnReset">Reset</button>
+      </div>
+      <div class="filter-row">
+        <select id="fCat" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Roads & Potholes">Roads &amp; Potholes</option>
+          <option value="Streetlights">Streetlights</option>
+          <option value="Water Supply">Water Supply</option>
+          <option value="Garbage & Waste">Garbage &amp; Waste</option>
+          <option value="Drainage & Flooding">Drainage &amp; Flooding</option>
+          <option value="Public Toilets">Public Toilets</option>
+          <option value="Emergency Hazard">Emergency Hazard</option>
+        </select>
+        <select id="fStatus" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="0">Submitted</option>
+          <option value="1">In Review</option>
+          <option value="2">Assigned</option>
+          <option value="3">Resolved</option>
+        </select>
+        <select id="fPriority" aria-label="Filter by priority">
+          <option value="all">All Priorities</option>
+          <option value="Critical">Critical</option>
+          <option value="High">High</option>
+          <option value="Normal">Normal</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+      <p class="result-meta" id="resultCount">0 results</p>
+    </section>
+
+    <main id="searchResults" class="results-list" aria-live="polite"></main>
+  </div>
+
+  <script src="search.js"></script>
+</body>
+</html>
