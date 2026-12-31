@@ -64,6 +64,29 @@ descEl.addEventListener("input", () => {
   document.getElementById("charCount").textContent = `${descEl.value.length} / 500`;
 });
 
+// GPS location helper
+document.getElementById("btnGetLocation").addEventListener("click", () => {
+  const statusEl = document.getElementById("geoStatus");
+  if (!navigator.geolocation) {
+    statusEl.textContent = "Geolocation is not supported by your browser.";
+    statusEl.hidden = false;
+    return;
+  }
+  statusEl.textContent = "Fetching current location...";
+  statusEl.hidden = false;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(5);
+      const lng = pos.coords.longitude.toFixed(5);
+      document.getElementById("sCoords").value = `${lat}, ${lng}`;
+      statusEl.textContent = `Location captured (${lat}, ${lng}).`;
+    },
+    () => {
+      statusEl.textContent = "Could not access GPS. You can enter coordinates manually.";
+    }
+  );
+});
+
 // Photo upload (drag & drop, up to 3 images, max 2 MB each, stored as compact data URLs)
 const MAX_PHOTOS = 3;
 const MAX_SIZE_BYTES = 2 * 1024 * 1024;
@@ -195,6 +218,8 @@ form.addEventListener("submit", e => {
     description,
     location,
     ward: document.getElementById("sWard").value.trim() || "General",
+    pincode: document.getElementById("sPincode").value.trim() || null,
+    coordinates: document.getElementById("sCoords").value.trim() || null,
     priority: document.getElementById("sPriority").value,
     reporterName: name,
     contact,

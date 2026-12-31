@@ -89,7 +89,7 @@
         </fieldset>
 
         <fieldset class="form-section">
-          <legend>2. Location</legend>
+          <legend>2. Location Details</legend>
           <div class="grid-2">
             <div class="field">
               <label for="sLocation">Street Address / Landmark *</label>
@@ -100,6 +100,20 @@
               <input type="text" id="sWard" placeholder="e.g., Ward 12" />
             </div>
           </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sPincode">Pin / Postal Code</label>
+              <input type="text" id="sPincode" placeholder="e.g., 600001" maxlength="10" />
+            </div>
+            <div class="field">
+              <label for="sCoords">GPS Coordinates</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="sCoords" placeholder="Lat, Lng (optional)" />
+                <button type="button" class="btn-secondary" id="btnGetLocation" style="white-space:nowrap;">Use GPS</button>
+              </div>
+            </div>
+          </div>
+          <p id="geoStatus" class="muted" style="font-size:12px;" hidden></p>
         </fieldset>
 
         <fieldset class="form-section">
