@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Public Toilet Complaint Section</title>
+  <link rel="stylesheet" href="toilets.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🚻</div>
+        <div>
+          <h1>Public Toilet Complaints</h1>
+          <p>Public Sanitation Dept. • Helpline: 1800-110-409 • SLA: 12–24 hrs</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report public toilet issue">
+        <h2>Report a Public Toilet Issue</h2>
+        <p class="muted">Help keep public restrooms clean, safe, and fully functional.</p>
+
+        <form id="tlForm" novalidate>
+          <div class="field">
+            <label>Issue Type *</label>
+            <div class="type-chips" id="tlChips">
+              <button type="button" class="type-chip active" data-issue="Unclean / Poor Hygiene">Unclean / Poor Hygiene</button>
+              <button type="button" class="type-chip" data-issue="No Water Supply">No Water Supply</button>
+              <button type="button" class="type-chip" data-issue="Broken Door / Lock">Broken Door / Lock</button>
+              <button type="button" class="type-chip" data-issue="Blocked Drain">Blocked Drain</button>
+              <button type="button" class="type-chip" data-issue="Lighting / Safety">Lighting / Safety</button>
+              <button type="button" class="type-chip" data-issue="Missing Soap / Bins">Missing Soap / Bins</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="tlFacility">Facility Type</label>
+              <select id="tlFacility">
+                <option value="Public Restroom">Public Restroom</option>
+                <option value="Bus Stand / Station Toilet">Bus Stand / Station Toilet</option>
+                <option value="Park Restroom">Park Restroom</option>
+                <option value="Market Complex Toilet">Market Complex Toilet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tlSection">Section</label>
+              <select id="tlSection">
+                <option value="All / General">All / General</option>
+                <option value="Men's Section">Men's Section</option>
+                <option value="Women's Section">Women's Section</option>
+                <option value="Accessible / Disabled">Accessible / Disabled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tlLocation">Facility Location / Landmark *</label>
+            <input type="text" id="tlLocation" placeholder="e.g., Central Bus Stand Platform 2, Ward 5" required />
+          </div>
+
+          <div class="field">
+            <label for="tlNotes">Additional Details</label>
+            <textarea id="tlNotes" rows="3" placeholder="Mention stall number, lock damage, odor, or safety concern..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="tlName">Your Name *</label>
+              <input type="text" id="tlName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="tlContact">Phone / Email *</label>
+              <input type="text" id="tlContact" placeholder="For status updates" required />
+            </div>
+          </div>
+
+          <p id="tlError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Toilet Complaint</button>
+        </form>
+      </section>
+
+      <!-- Active Toilet Complaints -->
+      <section class="card" aria-label="Tracked public toilet complaints">
+        <div class="panel-top">
+          <div>
+            <h2>Sanitation Reports</h2>
+            <p class="muted" id="tlCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">12–24h SLA</span>
+        </div>
+
+        <div id="tlList" class="tl-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="toilets.js"></script>
+</body>
+</html>
