@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaint Priority Levels</title>
+  <link rel="stylesheet" href="priorities.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h1>Complaint Priority Levels</h1>
+          <p>Understand urgency tiers, response targets, and manage complaint priority</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="admin.html">Admin</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Priority Tier Definitions -->
+    <section class="tier-grid" aria-label="Priority tier definitions">
+      <article class="tier-card tier-Critical">
+        <div class="tier-top">
+          <span class="tier-badge b-Critical">Critical</span>
+          <strong id="cntCritical">0</strong>
+        </div>
+        <h2>Immediate Hazard</h2>
+        <p>Life-safety or severe public danger requiring immediate dispatch (SLA: Immediate – 4 hrs).</p>
+        <small>Examples: Exposed live wire, open manhole, major water burst.</small>
+      </article>
+
+      <article class="tier-card tier-High">
+        <div class="tier-top">
+          <span class="tier-badge b-High">High</span>
+          <strong id="cntHigh">0</strong>
+        </div>
+        <h2>Urgent Disruption</h2>
+        <p>Significant inconvenience or safety risk affecting a neighborhood (SLA: 12–24 hrs).</p>
+        <small>Examples: Deep pothole, pipeline leak, blocked main drain.</small>
+      </article>
+
+      <article class="tier-card tier-Normal">
+        <div class="tier-top">
+          <span class="tier-badge b-Normal">Normal</span>
+          <strong id="cntNormal">0</strong>
+        </div>
+        <h2>Standard Request</h2>
+        <p>Routine civic maintenance scheduled in regular work order queues (SLA: 2–5 days).</p>
+        <small>Examples: Single streetlight out, missed garbage pickup.</small>
+      </article>
+
+      <article class="tier-card tier-Low">
+        <div class="tier-top">
+          <span class="tier-badge b-Low">Low</span>
+          <strong id="cntLow">0</strong>
+        </div>
+        <h2>Minor / Cosmetic</h2>
+        <p>Non-urgent improvements handled during periodic inspections (SLA: 5–10 days).</p>
+        <small>Examples: Faded signage, minor park bench wear.</small>
+      </article>
+    </section>
+
+    <!-- Live Priority Board -->
+    <section class="card">
+      <div class="board-top">
+        <h2>Complaints by Priority</h2>
+        <div class="filter-chips" id="priFilters">
+          <button type="button" class="chip active" data-pri="all">All</button>
+          <button type="button" class="chip" data-pri="Critical">Critical</button>
+          <button type="button" class="chip" data-pri="High">High</button>
+          <button type="button" class="chip" data-pri="Normal">Normal</button>
+          <button type="button" class="chip" data-pri="Low">Low</button>
+        </div>
+      </div>
+      <div id="priList" class="pri-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="priorities.js"></script>
+</body>
+</html>
