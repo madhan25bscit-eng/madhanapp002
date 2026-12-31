@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Saved Complaints &amp; Progress</title>
+  <link rel="stylesheet" href="saved.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🔖</div>
+        <div>
+          <h1>Saved Complaints &amp; Progress</h1>
+          <p>Resume saved drafts, review checklist progress, and track submitted cases</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="history.html">Full History</a>
+        <a href="submit.html">Submit New</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- Saved Draft -->
+    <section class="card">
+      <h2>Saved Complaint Draft</h2>
+      <div id="draftContainer" class="draft-box"></div>
+    </section>
+
+    <!-- Checklist Progress -->
+    <section class="card">
+      <h2>Requirements Checklist Progress</h2>
+      <div id="checkContainer" class="check-grid"></div>
+    </section>
+
+    <!-- Progress History -->
+    <section class="card">
+      <div class="section-top">
+        <h2>Submitted Progress History</h2>
+        <span id="savedCount" class="muted">0 cases</span>
+      </div>
+      <div id="progressList" class="progress-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="saved.js"></script>
+</body>
+</html>
