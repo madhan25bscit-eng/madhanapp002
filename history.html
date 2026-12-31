@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — My Complaints History</title>
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🕒</div>
+        <div>
+          <h1>Complaints History</h1>
+          <p>Complete chronological record of your submitted civic complaints</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="submit.html">Submit New</a>
+        <a href="track.html">Track</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="summary-grid" aria-label="History summary">
+      <div class="summary-card">
+        <span class="muted">Total Filed</span>
+        <strong id="histTotal">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="muted">Active</span>
+        <strong id="histActive" class="text-warning">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="muted">Resolved</span>
+        <strong id="histResolved" class="text-success">0</strong>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <input type="search" id="histSearch" placeholder="Search by ID, title, category, or location..." />
+      <select id="histCategory" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="Roads & Potholes">Roads &amp; Potholes</option>
+        <option value="Streetlights">Streetlights</option>
+        <option value="Water Supply">Water Supply</option>
+        <option value="Garbage & Waste">Garbage &amp; Waste</option>
+        <option value="Drainage & Flooding">Drainage &amp; Flooding</option>
+        <option value="Public Toilets">Public Toilets</option>
+      </select>
+      <select id="histSort" aria-label="Sort order">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+      <button type="button" class="btn-secondary" id="btnPrint">Print</button>
+    </section>
+
+    <main id="historyList" class="history-list" aria-label="Submitted complaints list"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="history.js"></script>
+</body>
+</html>
