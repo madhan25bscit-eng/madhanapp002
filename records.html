@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Complaint Date &amp; Time Records</title>
+  <link rel="stylesheet" href="records.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📅</div>
+        <div>
+          <h1>Complaint Date &amp; Time Records</h1>
+          <p>Exact submission timestamps, date filtering, and chronological audit log</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="history.html">History</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <section class="card controls-card">
+      <div class="filter-chips" id="dateFilters">
+        <button type="button" class="chip active" data-range="all">All Time</button>
+        <button type="button" class="chip" data-range="today">Today</button>
+        <button type="button" class="chip" data-range="week">Last 7 Days</button>
+        <button type="button" class="chip" data-range="month">Last 30 Days</button>
+      </div>
+      <span class="muted" id="recCount">0 records</span>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref ID</th>
+              <th>Complaint</th>
+              <th>Submitted Date</th>
+              <th>Submitted Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="records.js"></script>
+</body>
+</html>
