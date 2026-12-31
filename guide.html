@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Civic Service Information Guide</title>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📘</div>
+        <div>
+          <h1>Civic Service Information Guide</h1>
+          <p>Organized requirements, SLAs, next steps, and FAQs for citizens</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="departments.html">Departments</a>
+        <a href="categories.html">Categories</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <!-- 3-Step Overview -->
+    <section class="steps-grid" aria-label="How it works">
+      <article class="step-card">
+        <span class="step-num">1</span>
+        <h2>Prepare Details</h2>
+        <p>Check the requirements below and capture a clear photo if safe to do so.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">2</span>
+        <h2>Submit Report</h2>
+        <p>Choose the right category, add your location or GPS coordinates, and get a Reference ID.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">3</span>
+        <h2>Track Progress</h2>
+        <p>Monitor status updates from Submitted to Resolved, or contact the department helpline.</p>
+      </article>
+    </section>
+
+    <!-- Searchable Service Guide -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Service Requirements &amp; Next Steps</h2>
+        <input type="search" id="guideSearch" placeholder="Search service guide..." autocomplete="off" />
+      </div>
+      <div id="serviceList" class="service-list"></div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do I need to create an account to submit a complaint?</summary>
+          <p>No, you can submit complaints directly. Creating an account on the Login page lets you auto-fill your contact details faster.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I track my complaint after submitting?</summary>
+          <p>Use the Reference ID (e.g., <code>CIV-2026-4102</code>) on the Track Status or Check Status page to see live progress.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if my complaint exceeds the target SLA?</summary>
+          <p>Visit the Departments page for the direct helpline number and email address to escalate your ticket using your Reference ID.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <script src="guide.js"></script>
+</body>
+</html>
