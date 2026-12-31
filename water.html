@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Water Supply Complaint Module</title>
+  <link rel="stylesheet" href="water.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">💧</div>
+        <div>
+          <h1>Water Supply Complaint Module</h1>
+          <p>Water &amp; Sewerage Board • Helpline: 1800-110-403 • SLA: 24 hrs</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="categories.html">Categories</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Citizen App</a>
+      </nav>
+    </header>
+
+    <div class="module-grid">
+      <!-- Report Form -->
+      <section class="card" aria-label="Report water supply issue">
+        <h2>Report a Water Supply Issue</h2>
+        <p class="muted">Report pipeline leaks, low pressure, no supply, or water quality issues.</p>
+
+        <form id="wtForm" novalidate>
+          <div class="field">
+            <label>Issue Type *</label>
+            <div class="type-chips" id="wtChips">
+              <button type="button" class="type-chip active" data-issue="Pipeline Leak">Pipeline Leak</button>
+              <button type="button" class="type-chip" data-issue="No Water Supply">No Water Supply</button>
+              <button type="button" class="type-chip" data-issue="Low Pressure">Low Pressure</button>
+              <button type="button" class="type-chip" data-issue="Contaminated Water">Contaminated Water</button>
+              <button type="button" class="type-chip" data-issue="Broken Valve">Broken Valve</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="wtSource">Supply Type</label>
+              <select id="wtSource">
+                <option value="Municipal Tap">Municipal Tap</option>
+                <option value="Main Pipeline">Main Pipeline</option>
+                <option value="Overhead Tank">Overhead Tank</option>
+                <option value="Borewell / Handpump">Borewell / Handpump</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wtDuration">Issue Started</label>
+              <input type="text" id="wtDuration" placeholder="e.g., Today 6 AM / 2 days ago" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wtLocation">Street / Ward / Landmark *</label>
+            <input type="text" id="wtLocation" placeholder="e.g., 4th Cross, Greenfield, Ward 12" required />
+          </div>
+
+          <div class="field">
+            <label for="wtNotes">Additional Details</label>
+            <textarea id="wtNotes" rows="3" placeholder="Mention odor, color, road flooding, or number of affected homes..."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="wtName">Your Name *</label>
+              <input type="text" id="wtName" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="wtContact">Phone / Email *</label>
+              <input type="text" id="wtContact" placeholder="For repair updates" required />
+            </div>
+          </div>
+
+          <p id="wtError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn-primary btn-block">Submit Water Complaint</button>
+        </form>
+      </section>
+
+      <!-- Active Water Complaints -->
+      <section class="card" aria-label="Tracked water supply complaints">
+        <div class="panel-top">
+          <div>
+            <h2>Water Supply Reports</h2>
+            <p class="muted" id="wtCount">0 active reports</p>
+          </div>
+          <span class="sla-badge">24h SLA</span>
+        </div>
+
+        <div id="wtList" class="wt-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="water.js"></script>
+</body>
+</html>
