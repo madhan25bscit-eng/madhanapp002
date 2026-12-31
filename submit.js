@@ -50,6 +50,14 @@ document.getElementById("sCategory").addEventListener("change", e => {
   }
 });
 
+// Auto-select category from URL query string (e.g. submit.html?category=Streetlights)
+const preselected = new URLSearchParams(window.location.search).get("category");
+if (preselected) {
+  const catSelect = document.getElementById("sCategory");
+  catSelect.value = preselected;
+  catSelect.dispatchEvent(new Event("change"));
+}
+
 // Live character count
 const descEl = document.getElementById("sDescription");
 descEl.addEventListener("input", () => {

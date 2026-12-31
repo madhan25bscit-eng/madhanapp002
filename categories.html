@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Select Complaint Category</title>
+  <link rel="stylesheet" href="categories.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Choose a Complaint Category</h1>
+          <p>Select the civic issue below to see requirements and start filing</p>
+        </div>
+      </div>
+      <nav class="header-links">
+        <a href="index.html">Citizen App</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="auth.html">Account</a>
+      </nav>
+    </header>
+
+    <section class="controls" aria-label="Search and filter categories">
+      <input type="search" id="catSearch" placeholder="Search roads, water, streetlights, noise..." autocomplete="off" />
+      <div class="chips" id="groupChips" role="tablist" aria-label="Filter by group">
+        <button type="button" class="chip active" data-group="all">All</button>
+        <button type="button" class="chip" data-group="infrastructure">Infrastructure</button>
+        <button type="button" class="chip" data-group="utilities">Utilities</button>
+        <button type="button" class="chip" data-group="sanitation">Sanitation</button>
+        <button type="button" class="chip" data-group="safety">Safety</button>
+      </div>
+    </section>
+
+    <main id="categoryGrid" class="cat-grid" aria-label="Complaint categories"></main>
+
+    <footer class="selection-bar" id="selectionBar" hidden>
+      <div>
+        <strong id="selectedTitle">Selected Category</strong>
+        <span id="selectedDept" class="muted">Department</span>
+      </div>
+      <a id="continueLink" href="submit.html" class="btn-primary">Continue to Form →</a>
+    </footer>
+  </div>
+
+  <script src="categories.js"></script>
+</body>
+</html>
