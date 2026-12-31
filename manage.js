@@ -134,6 +134,37 @@ function renderInspector() {
     </div>
 
     <div class="notes-box">
+      <h3>Reassign Department / Crew</h3>
+      <form id="reassignForm" class="grid-2" style="margin-bottom: 10px;">
+        <div class="field">
+          <label for="reDept">New Department</label>
+          <select id="reDept">${deptOpts}</select>
+        </div>
+        <div class="field">
+          <label for="reStaff">New Officer / Crew</label>
+          <input type="text" id="reStaff" value="${c.assignedTo || ""}" placeholder="e.g., Electrical Team C" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="reReason">Reason for Reassignment</label>
+          <input type="text" id="reReason" placeholder="e.g., Wrong jurisdiction / specialized crew needed" required />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn-primary">Reassign Complaint</button>
+        </div>
+      </form>
+      <div class="note-list">
+        ${(Array.isArray(c.reassignmentHistory) && c.reassignmentHistory.length)
+          ? c.reassignmentHistory.map(r => `
+            <div class="note-item">
+              <strong>${r.fromDept} → ${r.toDept}</strong>${r.toStaff ? ` (${r.toStaff})` : ""}<br/>
+              <span>${r.reason}</span>
+              <small>${new Date(r.at).toLocaleString()}</small>
+            </div>`).join("")
+          : `<p class="muted">No reassignment history yet.</p>`}
+      </div>
+    </div>
+
+    <div class="notes-box">
       <h3>Internal Admin Notes (${notes.length})</h3>
       <div class="note-list">
         ${notes.length
@@ -178,6 +209,37 @@ function renderInspector() {
     renderQueue();
     renderInspector();
     showToast("Case deleted");
+  });
+
+  document.getElementById("reassignForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const toDept = document.getElementById("reDept").value;
+    const toStaff = document.getElementById("reStaff").value.trim();
+    const reason = document.getElementById("reReason").value.trim();
+    if (!reason) return;
+
+    const updated = loadCases().map(x => {
+      if (x.id !== c.id) return x;
+      const history = Array.isArray(x.reassignmentHistory) ? x.reassignmentHistory : [];
+      history.unshift({
+        fromDept: x.department || "Unassigned",
+        toDept,
+        toStaff,
+        reason,
+        at: new Date().toISOString()
+      });
+      return {
+        ...x,
+        department: toDept,
+        assignedTo: toStaff,
+        statusIndex: Math.max(x.statusIndex || 0, 2),
+        reassignmentHistory: history
+      };
+    });
+    saveCases(updated);
+    renderQueue();
+    renderInspector();
+    showToast(`Reassigned to ${toDept}`);
   });
 
   document.getElementById("noteForm").addEventListener("submit", e => {
