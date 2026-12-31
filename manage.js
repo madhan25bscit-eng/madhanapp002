@@ -165,6 +165,29 @@ function renderInspector() {
     </div>
 
     <div class="notes-box">
+      <h3>Resolution Proof Upload</h3>
+      ${c.resolutionProof ? `
+        <div class="note-item" style="margin-bottom: 10px;">
+          <img src="${c.resolutionProof.dataUrl}" alt="Resolution proof for ${c.id}" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; margin-bottom:6px;" />
+          <strong>${c.resolutionProof.note || "Proof uploaded"}</strong>
+          <small>${c.resolutionProof.fileName} • ${new Date(c.resolutionProof.at).toLocaleString()}</small>
+        </div>` : `<p class="muted" style="margin-bottom:8px;">No resolution proof uploaded yet.</p>`}
+      <form id="proofForm" class="grid-2">
+        <div class="field">
+          <label for="proofFile">Proof Photo (JPG/PNG/WebP)</label>
+          <input type="file" id="proofFile" accept="image/jpeg,image/png,image/webp" required />
+        </div>
+        <div class="field">
+          <label for="proofNote">Resolution Summary</label>
+          <input type="text" id="proofNote" placeholder="e.g., Pothole patched and leveled" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn-success">Upload Proof &amp; Mark Resolved</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="notes-box">
       <h3>Internal Admin Notes (${notes.length})</h3>
       <div class="note-list">
         ${notes.length
@@ -240,6 +263,36 @@ function renderInspector() {
     renderQueue();
     renderInspector();
     showToast(`Reassigned to ${toDept}`);
+  });
+
+  document.getElementById("proofForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const fileInput = document.getElementById("proofFile");
+    const file = fileInput.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast("Image must be under 2 MB");
+      return;
+    }
+    const note = document.getElementById("proofNote").value.trim();
+    const reader = new FileReader();
+    reader.onload = () => {
+      const updated = loadCases().map(x => x.id === c.id ? {
+        ...x,
+        statusIndex: 3,
+        resolutionProof: {
+          fileName: file.name,
+          dataUrl: reader.result,
+          note: note || "Work completed and verified.",
+          at: new Date().toISOString()
+        }
+      } : x);
+      saveCases(updated);
+      renderQueue();
+      renderInspector();
+      showToast("Resolution proof uploaded!");
+    };
+    reader.readAsDataURL(file);
   });
 
   document.getElementById("noteForm").addEventListener("submit", e => {
