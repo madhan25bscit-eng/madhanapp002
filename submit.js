@@ -210,7 +210,9 @@ form.addEventListener("submit", e => {
   }
   errEl.hidden = true;
 
-  const refId = `CIV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const refId = typeof window.generateComplaintRefId === "function"
+    ? window.generateComplaintRefId(categoryName)
+    : `CIV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
   const newCase = {
     id: refId,
     categoryName,
