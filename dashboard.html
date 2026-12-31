@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse — Citizen Complaints Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <!-- Sidebar / Header -->
+    <header class="dash-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CivicPulse Dashboard</h1>
+          <p>Citizen Complaints Overview &amp; Status Management</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="btnLoadSamples">Load Sample Data</button>
+        <button type="button" class="btn-secondary" id="btnExportCsv">Export CSV</button>
+        <a href="index.html" class="btn-primary">Open Citizen App</a>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Key metrics">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Complaints</span>
+          <strong class="kpi-value" id="kpiTotal">0</strong>
+          <span class="kpi-sub">All recorded cases</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">In Progress</span>
+          <strong class="kpi-value text-warning" id="kpiOpen">0</strong>
+          <span class="kpi-sub">Submitted, review, or assigned</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Resolved</span>
+          <strong class="kpi-value text-success" id="kpiResolved">0</strong>
+          <span class="kpi-sub">Closed complaints</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Resolution Rate</span>
+          <strong class="kpi-value text-primary" id="kpiRate">0%</strong>
+          <span class="kpi-sub">Overall completion</span>
+        </article>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid" aria-label="Complaint analytics">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Complaints by Category</h2>
+            <span class="muted">Volume distribution</span>
+          </div>
+          <div id="categoryChart" class="bar-chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Status Breakdown</h2>
+            <span class="muted">Current workflow stage</span>
+          </div>
+          <div id="statusChart" class="status-breakdown"></div>
+        </article>
+      </section>
+
+      <!-- Complaints Table -->
+      <section class="panel" aria-label="Complaints table">
+        <div class="panel-header table-header">
+          <div>
+            <h2>Recent Complaints</h2>
+            <span class="muted" id="tableCount">0 records</span>
+          </div>
+          <div class="filters">
+            <input type="search" id="searchBox" placeholder="Search ID, title, or location..." />
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="0">Submitted</option>
+              <option value="1">In Review</option>
+              <option value="2">Assigned</option>
+              <option value="3">Resolved</option>
+            </select>
+            <select id="priorityFilter" aria-label="Filter by priority">
+              <option value="all">All Priorities</option>
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Critical">Critical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Issue &amp; Location</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="casesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
